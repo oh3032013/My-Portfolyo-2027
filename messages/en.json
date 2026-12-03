@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Youssef Ashraf — Full-stack developer & digital maker",
+    "description": "Full-stack developer, game maker, and automation tinkerer in Cairo. I turn messy ideas into fast, useful products across the web, AI, and interactive media.",
+    "ogAlt": "Youssef Ashraf — portfolio"
+  },
+  "nav": {
+    "work": "Work",
+    "about": "About",
+    "credentials": "Credentials",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "home": "Home"
+  },
+  "common": {
+    "available": "Available for select projects",
+    "viewWork": "View selected work",
+    "viewAll": "View all work",
+    "startConversation": "Start a conversation",
+    "downloadCv": "Download CV",
+    "getInTouch": "Get in touch",
+    "featured": "Featured",
+    "allProjects": "All projects",
+    "backHome": "Back to home",
+    "backToWork": "All work",
+    "nextProject": "Next project",
+    "visitSite": "Visit live site",
+    "viewCode": "View source",
+    "watchVideo": "Watch video",
+    "learnMore": "Learn more",
+    "year": "Year",
+    "role": "Role",
+    "client": "Client",
+    "stack": "Stack",
+    "status": "Status",
+    "shipped": "Shipped",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "scroll": "Scroll to explore"
+  },
+  "hero": {
+    "location": "Cairo, Egypt",
+    "locationNote": "Working worldwide",
+    "focusLabel": "Current focus",
+    "focusValue": "Products, games & useful automation",
+    "stackLabel": "Core stack",
+    "stackValue": "TypeScript · React · Next.js · Supabase",
+    "indexLabel": "Portfolio — 2026",
+    "statOne": "Years building",
+    "statTwo": "Disciplines",
+    "statThree": "Languages supported",
+    "statOneValue": "9+",
+    "statTwoValue": "06",
+    "statThreeValue": "10"
+  },
+  "marquee": {
+    "web": "Web development",
+    "apps": "Mobile & desktop",
+    "games": "Game development",
+    "ai": "AI & machine learning",
+    "automation": "Workflow automation",
+    "video": "Video & motion"
+  },
+  "sections": {
+    "workIndex": "01",
+    "workKicker": "Selected work",
+    "workTitle": "Recent things I've built.",
+    "workDescription": "A few projects that show the range — from multilingual platforms to games and automation systems.",
+    "archiveKicker": "The archive",
+    "archiveTitle": "Every project, one place.",
+    "archiveDescription": "Filter by discipline. Every project is a real build with a clear problem behind it.",
+    "aboutIndex": "02",
+    "credentialsIndex": "03",
+    "contactIndex": "04"
+  },
+  "work": {
+    "featured": "Featured project",
+    "filterLabel": "Filter projects",
+    "count": "{count} projects",
+    "empty": "No projects in this category yet.",
+    "projectMeta": "{category} · {year}",
+    "viewProject": "View project"
+  },
+  "categories": {
+    "all": "All",
+    "web": "Web",
+    "apps": "Apps",
+    "games": "Games",
+    "ai": "AI",
+    "automation": "Automation",
+    "video": "Video"
+  },
+  "about": {
+    "kicker": "About",
+    "title": "A generalist with a builder's bias.",
+    "principlesKicker": "How I work",
+    "principles": {
+      "oneTitle": "Clarity before cleverness",
+      "oneBody": "The simplest system that solves the real problem wins. Complexity is a cost, not a badge.",
+      "twoTitle": "Ship, then sharpen",
+      "twoBody": "A working version in front of people beats a perfect version in a document.",
+      "threeTitle": "Design is part of the build",
+      "threeBody": "Hierarchy, motion, and language are engineering decisions, not decoration.",
+      "fourTitle": "Own the whole path",
+      "fourBody": "From database schema to the last hover state — the seams matter."
+    },
+    "toolkitKicker": "Toolkit",
+    "toolkit": {
+      "build": "Build",
+      "intelligence": "Intelligence",
+      "craft": "Craft"
+    },
+    "currently": "Currently",
+    "currentlyValue": "Building independent products and taking on two select collaborations.",
+    "basedIn": "Based in",
+    "basedInValue": "Cairo, Egypt · GMT+2"
+  },
+  "credentials": {
+    "kicker": "Credentials",
+    "title": "Proof of the work, not just the pitch.",
+    "description": "Selected certifications and the rooms I've been lucky enough to learn in.",
+    "certifications": "Certifications",
+    "events": "Events & talks",
+    "verify": "Verify credential",
+    "roles": {
+      "attendee": "Attended",
+      "speaker": "Speaker",
+      "organizer": "Organizer"
+    },
+    "noEvents": "More dates coming soon."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Have something messy? Let's make it useful.",
+    "description": "I take on a small number of projects at a time. Tell me what you're building, where it's stuck, and what a good outcome looks like.",
+    "emailLabel": "Email",
+    "bookingLabel": "Book a 20-minute intro",
+    "socialsLabel": "Elsewhere",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@company.com",
+      "projectType": "Project type",
+      "projectTypes": {
+        "web": "Web product",
+        "app": "Mobile / desktop app",
+        "game": "Game",
+        "ai": "AI / automation",
+        "video": "Video / motion",
+        "other": "Something else"
+      },
+      "budget": "Budget range",
+      "budgets": {
+        "small": "Under $5k",
+        "medium": "$5k – $15k",
+        "large": "$15k – $40k",
+        "ongoing": "Ongoing collaboration",
+        "unsure": "Not sure yet"
+      },
+      "message": "What are you building?",
+      "messagePlaceholder": "A sentence or two is enough.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": "Message sent. I'll reply within two working days.",
+      "sendAnother": "Send another message",
+      "error": "Something went wrong. Please email me directly.",
+      "notConfigured": "The form isn't connected yet. Email me directly and I'll reply.",
+      "privacy": "No newsletters, no sharing. Just a reply.",
+      "required": "Required",
+      "invalidEmail": "Enter a valid email address."
+    }
+  },
+  "footer": {
+    "tagline": "Independent maker building useful things for the web, screens, and play.",
+    "sitemap": "Sitemap",
+    "languages": "Languages",
+    "elsewhere": "Elsewhere",
+    "rights": "All rights reserved.",
+    "built": "Designed & built in Cairo.",
+    "stack": "Next.js · Tailwind · Supabase",
+    "backToTop": "Back to top"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "label": "Language",
+    "switch": "Change language"
+  },
+  "notFound": {
+    "kicker": "404",
+    "title": "This page went off-route.",
+    "description": "The link may be old or the project moved. Let's get you back to something useful.",
+    "cta": "Back to home"
+  },
+  "project": {
+    "overview": "Overview",
+    "theBrief": "The brief",
+    "theBuild": "The build",
+    "links": "Links",
+    "live": "Live project",
+    "code": "Source code",
+    "video": "Watch the film",
+    "credits": "Credits",
+    "year": "Year",
+    "role": "Role",
+    "client": "Client",
+    "stack": "Stack",
+    "next": "Next project",
+    "allWork": "All work",
+    "notFound": "Project not found"
+  }
+}

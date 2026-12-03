@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Youssef Ashraf — Développeur full-stack & créateur numérique",
+    "description": "Développeur full-stack, créateur de jeux et passionné d'automatisation au Caire. Je transforme des idées floues en produits rapides et utiles, du web à l'IA.",
+    "ogAlt": "Youssef Ashraf — portfolio"
+  },
+  "nav": {
+    "work": "Projets",
+    "about": "À propos",
+    "credentials": "Certifications",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Fermer",
+    "skip": "Aller au contenu",
+    "home": "Accueil"
+  },
+  "common": {
+    "available": "Disponible pour des projets sélectionnés",
+    "viewWork": "Voir une sélection de projets",
+    "viewAll": "Voir tous les projets",
+    "startConversation": "Démarrer une conversation",
+    "downloadCv": "Télécharger le CV",
+    "getInTouch": "Me contacter",
+    "featured": "En vedette",
+    "allProjects": "Tous les projets",
+    "backHome": "Retour à l'accueil",
+    "backToWork": "Tous les projets",
+    "nextProject": "Projet suivant",
+    "visitSite": "Voir le site",
+    "viewCode": "Voir le code",
+    "watchVideo": "Regarder la vidéo",
+    "learnMore": "En savoir plus",
+    "year": "Année",
+    "role": "Rôle",
+    "client": "Client",
+    "stack": "Stack",
+    "status": "Statut",
+    "shipped": "Livré",
+    "copyEmail": "Copier l'e-mail",
+    "copied": "Copié",
+    "scroll": "Faites défiler"
+  },
+  "hero": {
+    "location": "Le Caire, Égypte",
+    "locationNote": "Travail à distance",
+    "focusLabel": "En ce moment",
+    "focusValue": "Produits, jeux et automatisations utiles",
+    "stackLabel": "Stack principale",
+    "stackValue": "TypeScript · React · Next.js · Supabase",
+    "indexLabel": "Portfolio — 2026",
+    "statOne": "Années de création",
+    "statTwo": "Disciplines",
+    "statThree": "Langues prises en charge",
+    "statOneValue": "9+",
+    "statTwoValue": "06",
+    "statThreeValue": "10"
+  },
+  "marquee": {
+    "web": "Développement web",
+    "apps": "Mobile & desktop",
+    "games": "Développement de jeux",
+    "ai": "IA & machine learning",
+    "automation": "Automatisation",
+    "video": "Vidéo & motion"
+  },
+  "sections": {
+    "workIndex": "01",
+    "workKicker": "Projets sélectionnés",
+    "workTitle": "Ce que j'ai construit récemment.",
+    "workDescription": "Quelques projets qui montrent l'étendue du travail — des plateformes multilingues aux jeux et systèmes d'automatisation.",
+    "archiveKicker": "L'archive",
+    "archiveTitle": "Tous les projets, au même endroit.",
+    "archiveDescription": "Filtrez par discipline. Chaque projet répond à un problème concret.",
+    "aboutIndex": "02",
+    "credentialsIndex": "03",
+    "contactIndex": "04"
+  },
+  "work": {
+    "featured": "Projet en vedette",
+    "filterLabel": "Filtrer les projets",
+    "count": "{count} projets",
+    "empty": "Aucun projet dans cette catégorie pour le moment.",
+    "projectMeta": "{category} · {year}",
+    "viewProject": "Voir le projet"
+  },
+  "categories": {
+    "all": "Tous",
+    "web": "Web",
+    "apps": "Apps",
+    "games": "Jeux",
+    "ai": "IA",
+    "automation": "Automatisation",
+    "video": "Vidéo"
+  },
+  "about": {
+    "kicker": "À propos",
+    "title": "Un généraliste avec une obsession de constructeur.",
+    "principlesKicker": "Ma méthode",
+    "principles": {
+      "oneTitle": "La clarté avant l'astuce",
+      "oneBody": "Le système le plus simple qui résout le vrai problème gagne. La complexité est un coût, pas un trophée.",
+      "twoTitle": "Livrer, puis affiner",
+      "twoBody": "Une version fonctionnelle entre les mains des gens vaut mieux qu'une version parfaite dans un document.",
+      "threeTitle": "Le design fait partie du build",
+      "threeBody": "La hiérarchie, le mouvement et le langage sont des décisions d'ingénierie, pas de la décoration.",
+      "fourTitle": "Maîtriser tout le chemin",
+      "fourBody": "Du schéma de base de données au dernier état de survol — les jointures comptent."
+    },
+    "toolkitKicker": "Outils",
+    "toolkit": {
+      "build": "Construire",
+      "intelligence": "Intelligence",
+      "craft": "Artisanat"
+    },
+    "currently": "Actuellement",
+    "currentlyValue": "Je construis des produits indépendants et j'accepte deux collaborations sélectionnées.",
+    "basedIn": "Basé à",
+    "basedInValue": "Le Caire, Égypte · GMT+2"
+  },
+  "credentials": {
+    "kicker": "Certifications",
+    "title": "La preuve du travail, pas seulement le discours.",
+    "description": "Une sélection de certifications et des lieux où j'ai eu la chance d'apprendre.",
+    "certifications": "Certifications",
+    "events": "Événements & conférences",
+    "verify": "Vérifier le certificat",
+    "roles": {
+      "attendee": "Participant",
+      "speaker": "Intervenant",
+      "organizer": "Organisateur"
+    },
+    "noEvents": "D'autres dates arrivent bientôt."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Quelque chose de flou ? Rendons-le utile.",
+    "description": "Je prends un petit nombre de projets à la fois. Racontez-moi ce que vous construisez, où ça bloque et à quoi ressemble un bon résultat.",
+    "emailLabel": "E-mail",
+    "bookingLabel": "Réserver un appel de 20 min",
+    "socialsLabel": "Ailleurs",
+    "form": {
+      "name": "Nom",
+      "namePlaceholder": "Votre nom",
+      "email": "E-mail",
+      "emailPlaceholder": "vous@entreprise.com",
+      "projectType": "Type de projet",
+      "projectTypes": {
+        "web": "Produit web",
+        "app": "App mobile / desktop",
+        "game": "Jeu",
+        "ai": "IA / automatisation",
+        "video": "Vidéo / motion",
+        "other": "Autre chose"
+      },
+      "budget": "Budget",
+      "budgets": {
+        "small": "Moins de 5 k$",
+        "medium": "5 k$ – 15 k$",
+        "large": "15 k$ – 40 k$",
+        "ongoing": "Collaboration continue",
+        "unsure": "Pas encore sûr"
+      },
+      "message": "Que construisez-vous ?",
+      "messagePlaceholder": "Une phrase ou deux suffisent.",
+      "submit": "Envoyer le message",
+      "sending": "Envoi…",
+      "success": "Message envoyé. Je réponds sous deux jours ouvrés.",
+      "sendAnother": "Envoyer un autre message",
+      "error": "Une erreur est survenue. Écrivez-moi directement.",
+      "notConfigured": "Le formulaire n'est pas encore connecté. Écrivez-moi directement.",
+      "privacy": "Pas de newsletter, pas de partage. Juste une réponse.",
+      "required": "Requis",
+      "invalidEmail": "Saisissez une adresse e-mail valide."
+    }
+  },
+  "footer": {
+    "tagline": "Créateur indépendant de choses utiles pour le web, les écrans et le jeu.",
+    "sitemap": "Plan du site",
+    "languages": "Langues",
+    "elsewhere": "Ailleurs",
+    "rights": "Tous droits réservés.",
+    "built": "Conçu et construit au Caire.",
+    "stack": "Next.js · Tailwind · Supabase",
+    "backToTop": "Haut de page"
+  },
+  "theme": {
+    "toggle": "Changer de thème",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "language": {
+    "label": "Langue",
+    "switch": "Changer de langue"
+  },
+  "notFound": {
+    "kicker": "404",
+    "title": "Cette page a quitté la route.",
+    "description": "Le lien est peut-être ancien ou le projet a bougé. Revenons à quelque chose d'utile.",
+    "cta": "Retour à l'accueil"
+  },
+  "project": {
+    "overview": "Aperçu",
+    "theBrief": "Le brief",
+    "theBuild": "La construction",
+    "links": "Liens",
+    "live": "Projet en ligne",
+    "code": "Code source",
+    "video": "Voir la vidéo",
+    "credits": "Crédits",
+    "year": "Année",
+    "role": "Rôle",
+    "client": "Client",
+    "stack": "Stack",
+    "next": "Projet suivant",
+    "allWork": "Tous les projets",
+    "notFound": "Projet introuvable"
+  }
+}

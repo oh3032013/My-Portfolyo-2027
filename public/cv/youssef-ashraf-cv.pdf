@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1841 >>
+stream
+0.85 0.29 0.14 rg 72 786 451 4 re f
+0 0 0 rg
+BT /F2 30 Tf 72 744 Td (Youssef Ashraf) Tj ET
+BT /F1 11 Tf 72 708 Td (Full-stack developer  /  game maker  /  automation) Tj ET
+BT /F1 11 Tf 72 681 Td (Cairo, Egypt  .  hello@youssefashraf.dev  .  youssefashraf.dev) Tj ET
+BT /F2 14 Tf 72 654 Td (Profile) Tj ET
+BT /F1 10 Tf 72 634 Td (Independent maker building useful products across the web, AI and interactive media.) Tj ET
+BT /F1 10 Tf 72 618 Td (Nine years moving between code, design and story - from blank page to shipped product.) Tj ET
+BT /F2 14 Tf 72 592 Td (Selected work) Tj ET
+BT /F1 10 Tf 72 572 Td (Sanad - Arabic-first research assistant with cited answers \(Next.js, pgvector\).) Tj ET
+BT /F1 10 Tf 72 556 Td (Rift Runner - 40-second parkour game with ghost replays \(Unity, C#\).) Tj ET
+BT /F1 10 Tf 72 540 Td (Mizan - calm budgeting app for irregular freelance income \(React Native, Supabase\).) Tj ET
+BT /F1 10 Tf 72 524 Td (Atlas Studios - multilingual studio site with a custom CMS \(Next.js, Supabase\).) Tj ET
+BT /F2 14 Tf 72 498 Td (Toolkit) Tj ET
+BT /F1 10 Tf 72 478 Td (TypeScript, React, Next.js, Node.js, Tailwind CSS, Supabase, PostgreSQL) Tj ET
+BT /F1 10 Tf 72 462 Td (Python, PyTorch, OpenAI, pgvector, RAG pipelines, evaluation) Tj ET
+BT /F1 10 Tf 72 446 Td (Unity, C#, Blender, FMOD, After Effects, Figma) Tj ET
+BT /F2 14 Tf 72 420 Td (Certifications) Tj ET
+BT /F1 10 Tf 72 400 Td (Meta Front-End Developer Professional Certificate \(2023\)) Tj ET
+BT /F1 10 Tf 72 384 Td (Google Advanced Data Analytics Professional Certificate \(2024\)) Tj ET
+BT /F1 10 Tf 72 368 Td (AWS Certified Cloud Practitioner \(2024\)) Tj ET
+BT /F1 10 Tf 72 352 Td (Unity Certified Associate: Game Developer \(2022\)) Tj ET
+BT /F1 8 Tf 72 326 Td (Placeholder CV - replace public/cv/youssef-ashraf-cv.pdf with the final document.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002143 00000 n 
+0000002213 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2288
+%%EOF

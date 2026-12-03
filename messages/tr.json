@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Youssef Ashraf — Full-stack geliştirici ve dijital üretici",
+    "description": "Kahire'de full-stack geliştirici, oyun yapımcısı ve otomasyon meraklısı. Dağınık fikirleri hızlı ve faydalı ürünlere dönüştürüyorum.",
+    "ogAlt": "Youssef Ashraf — portfolyo"
+  },
+  "nav": {
+    "work": "İşler",
+    "about": "Hakkımda",
+    "credentials": "Sertifikalar",
+    "contact": "İletişim",
+    "menu": "Menü",
+    "close": "Kapat",
+    "skip": "İçeriğe geç",
+    "home": "Ana sayfa"
+  },
+  "common": {
+    "available": "Seçili projeler için müsait",
+    "viewWork": "Seçili işleri gör",
+    "viewAll": "Tüm işleri gör",
+    "startConversation": "Sohbet başlat",
+    "downloadCv": "CV'yi indir",
+    "getInTouch": "İletişime geç",
+    "featured": "Öne çıkan",
+    "allProjects": "Tüm projeler",
+    "backHome": "Ana sayfaya dön",
+    "backToWork": "Tüm işler",
+    "nextProject": "Sonraki proje",
+    "visitSite": "Siteyi ziyaret et",
+    "viewCode": "Kaynak kodu gör",
+    "watchVideo": "Videoyu izle",
+    "learnMore": "Daha fazla",
+    "year": "Yıl",
+    "role": "Rol",
+    "client": "Müşteri",
+    "stack": "Stack",
+    "status": "Durum",
+    "shipped": "Yayınlandı",
+    "copyEmail": "E-postayı kopyala",
+    "copied": "Kopyalandı",
+    "scroll": "Keşfetmek için kaydır"
+  },
+  "hero": {
+    "location": "Kahire, Mısır",
+    "locationNote": "Dünyanın her yerinden çalışıyorum",
+    "focusLabel": "Şu anki odak",
+    "focusValue": "Ürünler, oyunlar ve faydalı otomasyon",
+    "stackLabel": "Ana stack",
+    "stackValue": "TypeScript · React · Next.js · Supabase",
+    "indexLabel": "Portfolyo — 2026",
+    "statOne": "Yıllık üretim",
+    "statTwo": "Disiplin",
+    "statThree": "Desteklenen dil",
+    "statOneValue": "9+",
+    "statTwoValue": "06",
+    "statThreeValue": "10"
+  },
+  "marquee": {
+    "web": "Web geliştirme",
+    "apps": "Mobil ve masaüstü",
+    "games": "Oyun geliştirme",
+    "ai": "YZ ve makine öğrenmesi",
+    "automation": "İş akışı otomasyonu",
+    "video": "Video ve motion"
+  },
+  "sections": {
+    "workIndex": "01",
+    "workKicker": "Seçili işler",
+    "workTitle": "Yakın zamanda yaptıklarım.",
+    "workDescription": "Çeşitliliği gösteren birkaç proje — çok dilli platformlardan oyunlara ve otomasyon sistemlerine.",
+    "archiveKicker": "Arşiv",
+    "archiveTitle": "Tüm projeler tek yerde.",
+    "archiveDescription": "Disipline göre filtrele. Her projenin arkasında net bir problem var.",
+    "aboutIndex": "02",
+    "credentialsIndex": "03",
+    "contactIndex": "04"
+  },
+  "work": {
+    "featured": "Öne çıkan proje",
+    "filterLabel": "Projeleri filtrele",
+    "count": "{count} proje",
+    "empty": "Bu kategoride henüz proje yok.",
+    "projectMeta": "{category} · {year}",
+    "viewProject": "Projeyi gör"
+  },
+  "categories": {
+    "all": "Tümü",
+    "web": "Web",
+    "apps": "Uygulamalar",
+    "games": "Oyunlar",
+    "ai": "YZ",
+    "automation": "Otomasyon",
+    "video": "Video"
+  },
+  "about": {
+    "kicker": "Hakkımda",
+    "title": "Üretici zihniyetli bir generalist.",
+    "principlesKicker": "Nasıl çalışırım",
+    "principles": {
+      "oneTitle": "Zekâdan önce netlik",
+      "oneBody": "Gerçek problemi çözen en basit sistem kazanır. Karmaşıklık bir maliyettir, rozet değil.",
+      "twoTitle": "Önce yayınla, sonra keskinleştir",
+      "twoBody": "İnsanların önündeki çalışan bir sürüm, belgedeki mükemmel sürümden iyidir.",
+      "threeTitle": "Tasarım yapının parçası",
+      "threeBody": "Hiyerarşi, hareket ve dil mühendislik kararlarıdır, süs değil.",
+      "fourTitle": "Tüm yolu sahiplen",
+      "fourBody": "Veritabanı şemasından son hover durumuna kadar — dikişler önemlidir."
+    },
+    "toolkitKicker": "Araçlar",
+    "toolkit": {
+      "build": "Yapı",
+      "intelligence": "Zekâ",
+      "craft": "Zanaat"
+    },
+    "currently": "Şu anda",
+    "currentlyValue": "Bağımsız ürünler geliştiriyor ve iki seçili iş birliği alıyorum.",
+    "basedIn": "Konum",
+    "basedInValue": "Kahire, Mısır · GMT+2"
+  },
+  "credentials": {
+    "kicker": "Sertifikalar",
+    "title": "Sadece sunum değil, işin kanıtı.",
+    "description": "Seçili sertifikalar ve öğrenme şansı bulduğum ortamlar.",
+    "certifications": "Sertifikalar",
+    "events": "Etkinlikler ve konuşmalar",
+    "verify": "Sertifikayı doğrula",
+    "roles": {
+      "attendee": "Katılımcı",
+      "speaker": "Konuşmacı",
+      "organizer": "Organizatör"
+    },
+    "noEvents": "Yeni tarihler yakında."
+  },
+  "contact": {
+    "kicker": "İletişim",
+    "title": "Dağınık bir şey mi var? Onu faydalı yapalım.",
+    "description": "Aynı anda az sayıda proje alıyorum. Ne inşa ettiğini, nerede tıkandığını ve iyi bir sonucun nasıl göründüğünü anlat.",
+    "emailLabel": "E-posta",
+    "bookingLabel": "20 dakikalık görüşme ayarla",
+    "socialsLabel": "Başka yerlerde",
+    "form": {
+      "name": "İsim",
+      "namePlaceholder": "Adın",
+      "email": "E-posta",
+      "emailPlaceholder": "sen@sirket.com",
+      "projectType": "Proje türü",
+      "projectTypes": {
+        "web": "Web ürünü",
+        "app": "Mobil / masaüstü uygulama",
+        "game": "Oyun",
+        "ai": "YZ / otomasyon",
+        "video": "Video / motion",
+        "other": "Başka bir şey"
+      },
+      "budget": "Bütçe aralığı",
+      "budgets": {
+        "small": "5 bin $ altı",
+        "medium": "5 – 15 bin $",
+        "large": "15 – 40 bin $",
+        "ongoing": "Sürekli iş birliği",
+        "unsure": "Henüz emin değilim"
+      },
+      "message": "Ne inşa ediyorsun?",
+      "messagePlaceholder": "Bir iki cümle yeterli.",
+      "submit": "Mesaj gönder",
+      "sending": "Gönderiliyor…",
+      "success": "Mesaj gönderildi. İki iş günü içinde dönerim.",
+      "sendAnother": "Başka bir mesaj gönder",
+      "error": "Bir şeyler ters gitti. Doğrudan e-posta at.",
+      "notConfigured": "Form henüz bağlı değil. Doğrudan e-posta at.",
+      "privacy": "Bülten yok, paylaşım yok. Sadece bir yanıt.",
+      "required": "Zorunlu",
+      "invalidEmail": "Geçerli bir e-posta gir."
+    }
+  },
+  "footer": {
+    "tagline": "Web, ekranlar ve oyun için faydalı şeyler yapan bağımsız üretici.",
+    "sitemap": "Site haritası",
+    "languages": "Diller",
+    "elsewhere": "Başka yerlerde",
+    "rights": "Tüm hakları saklıdır.",
+    "built": "Kahire'de tasarlandı ve inşa edildi.",
+    "stack": "Next.js · Tailwind · Supabase",
+    "backToTop": "Yukarı dön"
+  },
+  "theme": {
+    "toggle": "Temayı değiştir",
+    "light": "Açık",
+    "dark": "Koyu"
+  },
+  "language": {
+    "label": "Dil",
+    "switch": "Dili değiştir"
+  },
+  "notFound": {
+    "kicker": "404",
+    "title": "Bu sayfa rotadan çıktı.",
+    "description": "Bağlantı eski olabilir veya proje taşınmış olabilir. Faydalı bir şeye dönelim.",
+    "cta": "Ana sayfaya dön"
+  },
+  "project": {
+    "overview": "Genel bakış",
+    "theBrief": "Brief",
+    "theBuild": "Yapım",
+    "links": "Bağlantılar",
+    "live": "Canlı proje",
+    "code": "Kaynak kodu",
+    "video": "Videoyu izle",
+    "credits": "Künye",
+    "year": "Yıl",
+    "role": "Rol",
+    "client": "Müşteri",
+    "stack": "Stack",
+    "next": "Sonraki proje",
+    "allWork": "Tüm işler",
+    "notFound": "Proje bulunamadı"
+  }
+}

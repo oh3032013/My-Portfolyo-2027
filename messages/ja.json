@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Youssef Ashraf — フルスタック開発者・デジタルメイカー",
+    "description": "カイロを拠点にするフルスタック開発者、ゲーム制作者、自動化好き。混沌としたアイデアを速くて役立つプロダクトに変えます。",
+    "ogAlt": "Youssef Ashraf — ポートフォリオ"
+  },
+  "nav": {
+    "work": "作品",
+    "about": "プロフィール",
+    "credentials": "資格",
+    "contact": "連絡",
+    "menu": "メニュー",
+    "close": "閉じる",
+    "skip": "コンテンツへスキップ",
+    "home": "ホーム"
+  },
+  "common": {
+    "available": "限定プロジェクト受付中",
+    "viewWork": "厳選作品を見る",
+    "viewAll": "すべての作品を見る",
+    "startConversation": "話を始める",
+    "downloadCv": "履歴書をダウンロード",
+    "getInTouch": "連絡する",
+    "featured": "注目",
+    "allProjects": "すべてのプロジェクト",
+    "backHome": "ホームに戻る",
+    "backToWork": "すべての作品",
+    "nextProject": "次のプロジェクト",
+    "visitSite": "サイトを見る",
+    "viewCode": "ソースを見る",
+    "watchVideo": "動画を見る",
+    "learnMore": "詳しく見る",
+    "year": "年",
+    "role": "役割",
+    "client": "クライアント",
+    "stack": "スタック",
+    "status": "ステータス",
+    "shipped": "公開済み",
+    "copyEmail": "メールをコピー",
+    "copied": "コピーしました",
+    "scroll": "スクロールして探索"
+  },
+  "hero": {
+    "location": "エジプト・カイロ",
+    "locationNote": "世界中で仕事中",
+    "focusLabel": "現在のフォーカス",
+    "focusValue": "プロダクト、ゲーム、役立つ自動化",
+    "stackLabel": "主要スタック",
+    "stackValue": "TypeScript · React · Next.js · Supabase",
+    "indexLabel": "ポートフォリオ — 2026",
+    "statOne": "年の制作経験",
+    "statTwo": "分野",
+    "statThree": "対応言語",
+    "statOneValue": "9+",
+    "statTwoValue": "06",
+    "statThreeValue": "10"
+  },
+  "marquee": {
+    "web": "Web開発",
+    "apps": "モバイル＆デスクトップ",
+    "games": "ゲーム開発",
+    "ai": "AI・機械学習",
+    "automation": "ワークフロー自動化",
+    "video": "映像・モーション"
+  },
+  "sections": {
+    "workIndex": "01",
+    "workKicker": "厳選作品",
+    "workTitle": "最近つくったもの。",
+    "workDescription": "多言語プラットフォームからゲーム、自動化システムまで、幅を示すいくつかのプロジェクト。",
+    "archiveKicker": "アーカイブ",
+    "archiveTitle": "すべてのプロジェクトを一か所に。",
+    "archiveDescription": "分野で絞り込めます。どのプロジェクトにも明確な課題があります。",
+    "aboutIndex": "02",
+    "credentialsIndex": "03",
+    "contactIndex": "04"
+  },
+  "work": {
+    "featured": "注目プロジェクト",
+    "filterLabel": "プロジェクトを絞り込む",
+    "count": "{count} プロジェクト",
+    "empty": "このカテゴリにはまだプロジェクトがありません。",
+    "projectMeta": "{category} · {year}",
+    "viewProject": "プロジェクトを見る"
+  },
+  "categories": {
+    "all": "すべて",
+    "web": "Web",
+    "apps": "アプリ",
+    "games": "ゲーム",
+    "ai": "AI",
+    "automation": "自動化",
+    "video": "映像"
+  },
+  "about": {
+    "kicker": "プロフィール",
+    "title": "つくる側の視点を持つジェネラリスト。",
+    "principlesKicker": "仕事の進め方",
+    "principles": {
+      "oneTitle": "賢さより明快さ",
+      "oneBody": "本当の問題を解く最もシンプルな仕組みが勝つ。複雑さはコストであり、勲章ではない。",
+      "twoTitle": "出してから磨く",
+      "twoBody": "人の前にある動く版は、資料の中の完璧な版に勝る。",
+      "threeTitle": "デザインは開発の一部",
+      "threeBody": "階層、動き、言葉はエンジニアリングの判断であり、飾りではない。",
+      "fourTitle": "全体を自分で持つ",
+      "fourBody": "データベース設計から最後のホバー状態まで——つなぎ目が大事。"
+    },
+    "toolkitKicker": "ツールキット",
+    "toolkit": {
+      "build": "構築",
+      "intelligence": "知能",
+      "craft": "技巧"
+    },
+    "currently": "現在",
+    "currentlyValue": "独立プロダクトを制作中。厳選した2件の協業を受け付けています。",
+    "basedIn": "拠点",
+    "basedInValue": "エジプト・カイロ · GMT+2"
+  },
+  "credentials": {
+    "kicker": "資格",
+    "title": "言葉だけでなく、仕事の証明。",
+    "description": "厳選した資格と、学ぶ機会に恵まれた場所。",
+    "certifications": "認定資格",
+    "events": "イベント・登壇",
+    "verify": "資格を確認",
+    "roles": {
+      "attendee": "参加",
+      "speaker": "登壇",
+      "organizer": "主催"
+    },
+    "noEvents": "新しい予定を準備中です。"
+  },
+  "contact": {
+    "kicker": "連絡",
+    "title": "混沌としたものがありますか？役立つ形にしましょう。",
+    "description": "同時に受けるプロジェクトは少数です。何をつくっているか、どこで詰まっているか、良い結果の形を教えてください。",
+    "emailLabel": "メール",
+    "bookingLabel": "20分の初回相談を予約",
+    "socialsLabel": "その他の場所",
+    "form": {
+      "name": "名前",
+      "namePlaceholder": "お名前",
+      "email": "メール",
+      "emailPlaceholder": "you@company.com",
+      "projectType": "プロジェクト種別",
+      "projectTypes": {
+        "web": "Webプロダクト",
+        "app": "モバイル / デスクトップアプリ",
+        "game": "ゲーム",
+        "ai": "AI / 自動化",
+        "video": "映像 / モーション",
+        "other": "その他"
+      },
+      "budget": "予算範囲",
+      "budgets": {
+        "small": "5千ドル未満",
+        "medium": "5千〜1.5万ドル",
+        "large": "1.5万〜4万ドル",
+        "ongoing": "継続的な協業",
+        "unsure": "まだ未定"
+      },
+      "message": "何をつくっていますか？",
+      "messagePlaceholder": "1〜2文で十分です。",
+      "submit": "メッセージを送る",
+      "sending": "送信中…",
+      "success": "送信しました。2営業日以内に返信します。",
+      "sendAnother": "別のメッセージを送る",
+      "error": "問題が発生しました。直接メールしてください。",
+      "notConfigured": "フォームはまだ接続されていません。直接メールしてください。",
+      "privacy": "ニュースレターなし、共有なし。返信だけ。",
+      "required": "必須",
+      "invalidEmail": "有効なメールアドレスを入力してください。"
+    }
+  },
+  "footer": {
+    "tagline": "Web、スクリーン、遊びのために役立つものをつくる独立メイカー。",
+    "sitemap": "サイトマップ",
+    "languages": "言語",
+    "elsewhere": "その他の場所",
+    "rights": "All rights reserved.",
+    "built": "カイロで設計・制作。",
+    "stack": "Next.js · Tailwind · Supabase",
+    "backToTop": "トップへ"
+  },
+  "theme": {
+    "toggle": "テーマを切り替える",
+    "light": "ライト",
+    "dark": "ダーク"
+  },
+  "language": {
+    "label": "言語",
+    "switch": "言語を変更"
+  },
+  "notFound": {
+    "kicker": "404",
+    "title": "このページはルートを外れました。",
+    "description": "リンクが古いか、プロジェクトが移動した可能性があります。役立つ場所へ戻りましょう。",
+    "cta": "ホームに戻る"
+  },
+  "project": {
+    "overview": "概要",
+    "theBrief": "課題",
+    "theBuild": "制作",
+    "links": "リンク",
+    "live": "公開プロジェクト",
+    "code": "ソースコード",
+    "video": "動画を見る",
+    "credits": "クレジット",
+    "year": "年",
+    "role": "役割",
+    "client": "クライアント",
+    "stack": "スタック",
+    "next": "次のプロジェクト",
+    "allWork": "すべての作品",
+    "notFound": "プロジェクトが見つかりません"
+  }
+}

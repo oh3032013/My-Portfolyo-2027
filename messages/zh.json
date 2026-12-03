@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Youssef Ashraf — 全栈开发者与数字创作者",
+    "description": "常驻开罗的全栈开发者、游戏制作者和自动化爱好者。我把混乱的想法变成快速、有用的产品。",
+    "ogAlt": "Youssef Ashraf — 作品集"
+  },
+  "nav": {
+    "work": "作品",
+    "about": "关于",
+    "credentials": "证书",
+    "contact": "联系",
+    "menu": "菜单",
+    "close": "关闭",
+    "skip": "跳至内容",
+    "home": "首页"
+  },
+  "common": {
+    "available": "可接精选项目",
+    "viewWork": "查看精选作品",
+    "viewAll": "查看全部作品",
+    "startConversation": "开始交流",
+    "downloadCv": "下载简历",
+    "getInTouch": "联系我",
+    "featured": "精选",
+    "allProjects": "全部项目",
+    "backHome": "返回首页",
+    "backToWork": "全部作品",
+    "nextProject": "下一个项目",
+    "visitSite": "访问网站",
+    "viewCode": "查看源码",
+    "watchVideo": "观看视频",
+    "learnMore": "了解更多",
+    "year": "年份",
+    "role": "角色",
+    "client": "客户",
+    "stack": "技术栈",
+    "status": "状态",
+    "shipped": "已上线",
+    "copyEmail": "复制邮箱",
+    "copied": "已复制",
+    "scroll": "向下滚动探索"
+  },
+  "hero": {
+    "location": "埃及开罗",
+    "locationNote": "面向全球工作",
+    "focusLabel": "当前专注",
+    "focusValue": "产品、游戏与实用自动化",
+    "stackLabel": "核心技术栈",
+    "stackValue": "TypeScript · React · Next.js · Supabase",
+    "indexLabel": "作品集 — 2026",
+    "statOne": "年创作经验",
+    "statTwo": "跨领域",
+    "statThree": "支持语言",
+    "statOneValue": "9+",
+    "statTwoValue": "06",
+    "statThreeValue": "10"
+  },
+  "marquee": {
+    "web": "Web 开发",
+    "apps": "移动与桌面",
+    "games": "游戏开发",
+    "ai": "人工智能与机器学习",
+    "automation": "工作流自动化",
+    "video": "视频与动效"
+  },
+  "sections": {
+    "workIndex": "01",
+    "workKicker": "精选作品",
+    "workTitle": "最近完成的项目。",
+    "workDescription": "几个能体现跨度的项目——从多语言平台到游戏和自动化系统。",
+    "archiveKicker": "项目档案",
+    "archiveTitle": "所有项目，一处查看。",
+    "archiveDescription": "按领域筛选。每个项目都源于一个清晰的问题。",
+    "aboutIndex": "02",
+    "credentialsIndex": "03",
+    "contactIndex": "04"
+  },
+  "work": {
+    "featured": "精选项目",
+    "filterLabel": "筛选项目",
+    "count": "{count} 个项目",
+    "empty": "这个分类暂时没有项目。",
+    "projectMeta": "{category} · {year}",
+    "viewProject": "查看项目"
+  },
+  "categories": {
+    "all": "全部",
+    "web": "Web",
+    "apps": "应用",
+    "games": "游戏",
+    "ai": "AI",
+    "automation": "自动化",
+    "video": "视频"
+  },
+  "about": {
+    "kicker": "关于",
+    "title": "带着建造者思维的通用型选手。",
+    "principlesKicker": "我的工作方式",
+    "principles": {
+      "oneTitle": "清晰优于聪明",
+      "oneBody": "能解决真实问题的最简系统才是赢家。复杂度是成本，不是勋章。",
+      "twoTitle": "先上线，再打磨",
+      "twoBody": "放在用户面前的可用版本，胜过文档里的完美版本。",
+      "threeTitle": "设计是构建的一部分",
+      "threeBody": "层级、动效和语言是工程决策，不是装饰。",
+      "fourTitle": "掌控完整路径",
+      "fourBody": "从数据库结构到最后一个悬停状态——接缝同样重要。"
+    },
+    "toolkitKicker": "工具箱",
+    "toolkit": {
+      "build": "构建",
+      "intelligence": "智能",
+      "craft": "工艺"
+    },
+    "currently": "目前",
+    "currentlyValue": "正在打造独立产品，并接受两个精选合作。",
+    "basedIn": "常驻",
+    "basedInValue": "埃及开罗 · GMT+2"
+  },
+  "credentials": {
+    "kicker": "证书",
+    "title": "用成果说话，而不只是介绍。",
+    "description": "精选证书，以及那些有幸学习过的场合。",
+    "certifications": "认证",
+    "events": "活动与演讲",
+    "verify": "验证证书",
+    "roles": {
+      "attendee": "参与者",
+      "speaker": "演讲者",
+      "organizer": "组织者"
+    },
+    "noEvents": "更多日程即将公布。"
+  },
+  "contact": {
+    "kicker": "联系",
+    "title": "有混乱的想法？让我们一起把它变有用。",
+    "description": "我同时只接少量项目。告诉我你在做什么、卡在哪里，以及理想的结果是什么样。",
+    "emailLabel": "邮箱",
+    "bookingLabel": "预约 20 分钟交流",
+    "socialsLabel": "其他平台",
+    "form": {
+      "name": "姓名",
+      "namePlaceholder": "你的名字",
+      "email": "邮箱",
+      "emailPlaceholder": "you@company.com",
+      "projectType": "项目类型",
+      "projectTypes": {
+        "web": "Web 产品",
+        "app": "移动 / 桌面应用",
+        "game": "游戏",
+        "ai": "AI / 自动化",
+        "video": "视频 / 动效",
+        "other": "其他"
+      },
+      "budget": "预算范围",
+      "budgets": {
+        "small": "5 千美元以下",
+        "medium": "5 千 – 1.5 万美元",
+        "large": "1.5 – 4 万美元",
+        "ongoing": "长期合作",
+        "unsure": "还不确定"
+      },
+      "message": "你在做什么？",
+      "messagePlaceholder": "一两句话就够了。",
+      "submit": "发送消息",
+      "sending": "发送中…",
+      "success": "消息已发送。我会在两个工作日内回复。",
+      "sendAnother": "再发一条消息",
+      "error": "出了点问题。请直接给我发邮件。",
+      "notConfigured": "表单尚未接通。请直接给我发邮件。",
+      "privacy": "不发简报，不共享信息。只回复你。",
+      "required": "必填",
+      "invalidEmail": "请输入有效的邮箱地址。"
+    }
+  },
+  "footer": {
+    "tagline": "为网络、屏幕和游戏打造有用东西的独立创作者。",
+    "sitemap": "网站地图",
+    "languages": "语言",
+    "elsewhere": "其他平台",
+    "rights": "保留所有权利。",
+    "built": "在开罗设计与构建。",
+    "stack": "Next.js · Tailwind · Supabase",
+    "backToTop": "回到顶部"
+  },
+  "theme": {
+    "toggle": "切换主题",
+    "light": "浅色",
+    "dark": "深色"
+  },
+  "language": {
+    "label": "语言",
+    "switch": "切换语言"
+  },
+  "notFound": {
+    "kicker": "404",
+    "title": "这个页面偏离了路线。",
+    "description": "链接可能已过期，或者项目已移动。让我们回到有用的地方。",
+    "cta": "返回首页"
+  },
+  "project": {
+    "overview": "概览",
+    "theBrief": "需求",
+    "theBuild": "构建",
+    "links": "链接",
+    "live": "线上项目",
+    "code": "源代码",
+    "video": "观看视频",
+    "credits": "信息",
+    "year": "年份",
+    "role": "角色",
+    "client": "客户",
+    "stack": "技术栈",
+    "next": "下一个项目",
+    "allWork": "全部作品",
+    "notFound": "未找到项目"
+  }
+}
