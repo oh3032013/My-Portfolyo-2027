@@ -18,8 +18,8 @@ export function formatDate(
     return new Intl.DateTimeFormat(
       locale,
       style === "short"
-        ? { month: "short", year: "numeric" }
-        : { day: "numeric", month: "long", year: "numeric" },
+        ? { month: "short", year: "numeric", timeZone: "UTC" }
+        : { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
     ).format(date);
   } catch {
     return value;

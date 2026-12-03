@@ -4,6 +4,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   poweredByHeader: false,
   images: {
     remotePatterns: [
@@ -16,6 +17,9 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ["lucide-react"],
+    serverActions: {
+      allowedOrigins: ["*.run.app", "localhost:3000", "127.0.0.1:3000"],
+    },
   },
   outputFileTracingIncludes: {
     "/[locale]/opengraph-image-*": ["./src/assets/fonts/**/*"],

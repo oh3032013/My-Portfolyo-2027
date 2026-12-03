@@ -1,11 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { Link } from "@/i18n/navigation";
-import { getFeaturedProjects } from "@/lib/content";
+import { getFeaturedProjects, getSiteSettings } from "@/lib/content";
+import { localize } from "@/lib/localized";
+import type { Locale } from "@/types";
 
 const layout = [
   { span: "lg:col-span-7", size: "large" as const },
@@ -15,24 +17,31 @@ const layout = [
 ];
 
 export async function FeaturedWork() {
+  const locale = (await getLocale()) as Locale;
   const t = await getTranslations("sections");
   const tCommon = await getTranslations("common");
-  const featured = await getFeaturedProjects(4);
+  const [featured, settings] = await Promise.all([
+    getFeaturedProjects(4),
+    getSiteSettings(),
+  ]);
+  const copy = localize(settings.siteCopy, locale);
 
   return (
     <section id="work" className="section-pad">
       <div className="container-page">
         <SectionHeading
-          index={t("workIndex")}
-          kicker={t("workKicker")}
-          title={t("workTitle")}
-          description={t("workDescription")}
+          index={copy?.workIndex?.trim() || t("workIndex")}
+          kicker={copy?.workKicker?.trim() || t("workKicker")}
+          title={copy?.workTitle?.trim() || t("workTitle")}
+          description={copy?.workDescription?.trim() || t("workDescription")}
           action={
             <Link
               href="/work"
               className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink"
             >
-              <span className="link-underline">{tCommon("viewAll")}</span>
+              <span className="link-underline">
+                {copy?.viewAll?.trim() || tCommon("viewAll")}
+              </span>
               <ArrowUpRight
                 className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100"
                 aria-hidden

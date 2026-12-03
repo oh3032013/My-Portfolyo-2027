@@ -1,14 +1,15 @@
+import { DEFAULT_BRAND_SETTINGS, DEFAULT_TOOLKIT } from "@/lib/site-defaults";
 import type { Locale, SiteSettings } from "@/types";
 
 export const siteConfig = {
   name: {
-    en: "Youssef Ashraf",
-    ar: "يوسف أشرف",
-    ru: "Юсуф Ашраф",
+    en: "Omar Hesham",
+    ar: "عمر هشام",
+    ru: "Омар Хешам",
   } as Partial<Record<Locale, string>>,
-  shortName: "YA",
+  shortName: "OH",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  email: "hello@youssefashraf.dev",
+  email: "oh3032013@gmail.com",
   location: "Cairo, Egypt",
   bookingUrl: "https://cal.com/youssefashraf/intro",
   cvUrl: "/cv/youssef-ashraf-cv.pdf",
@@ -26,6 +27,9 @@ export const siteSettings: SiteSettings = {
   cvPdfUrl: siteConfig.cvUrl,
   bookingUrl: siteConfig.bookingUrl,
   socialLinks: siteConfig.socials,
+  brand: DEFAULT_BRAND_SETTINGS,
+  toolkit: DEFAULT_TOOLKIT,
+  siteCopy: {},
   heroTranslations: {
     en: {
       eyebrow: "Independent maker — Cairo, Egypt",
@@ -223,5 +227,5 @@ export const siteSettings: SiteSettings = {
 };
 
 export function getSiteName(locale: Locale) {
-  return siteConfig.name[locale] ?? siteConfig.name.en ?? "Youssef Ashraf";
+  return siteConfig.name[locale] ?? siteConfig.name.en ?? "Omar Hesham";
 }

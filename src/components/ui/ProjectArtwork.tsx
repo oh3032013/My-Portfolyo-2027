@@ -265,7 +265,7 @@ export function ProjectArtwork({
         className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-4 font-mono text-[9px] uppercase tracking-[0.18em]"
         style={{ color: palette.ink }}
       >
-        <span>YA / {String(index).padStart(2, "0")}</span>
+        <span>OH / {String(index).padStart(2, "0")}</span>
         <span>{year}</span>
       </div>
     </div>

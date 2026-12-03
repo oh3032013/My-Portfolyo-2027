@@ -2,8 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getCertifications, getEvents, getSiteSettings } from "@/lib/content";
 import { localize } from "@/lib/localized";
-import { getCertifications, getEvents } from "@/lib/content";
 import { formatDate } from "@/lib/utils";
 import type { Locale } from "@/types";
 
@@ -11,26 +11,35 @@ export async function Credentials() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("sections");
   const tCredentials = await getTranslations("credentials");
-  const allCertifications = await getCertifications();
+  const [allCertifications, events, settings] = await Promise.all([
+    getCertifications(),
+    getEvents(),
+    getSiteSettings(),
+  ]);
   const selectedCertifications = allCertifications.filter(
     (certification) => certification.isSelected,
   );
-  const events = await getEvents();
+  const copy = localize(settings.siteCopy, locale);
+
+  const verifyLabel = copy?.verifyCredential?.trim() || tCredentials("verify");
 
   return (
     <section id="credentials" className="border-t border-line bg-surface">
       <div className="container-page section-pad">
         <SectionHeading
-          index={t("credentialsIndex")}
-          kicker={tCredentials("kicker")}
-          title={tCredentials("title")}
-          description={tCredentials("description")}
+          index={copy?.credentialsIndex?.trim() || t("credentialsIndex")}
+          kicker={copy?.credentialsKicker?.trim() || tCredentials("kicker")}
+          title={copy?.credentialsTitle?.trim() || tCredentials("title")}
+          description={
+            copy?.credentialsDescription?.trim() || tCredentials("description")
+          }
         />
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h3 className="kicker kicker-strong">
-              {tCredentials("certifications")}
+              {copy?.certificationsHeading?.trim() ||
+                tCredentials("certifications")}
             </h3>
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {selectedCertifications.map((certification, index) => {
@@ -60,7 +69,7 @@ export async function Credentials() {
                           rel="noreferrer"
                           className="mt-2 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent"
                         >
-                          {tCredentials("verify")}
+                          {verifyLabel}
                           <ArrowUpRight
                             className="h-3 w-3 rtl:-scale-x-100"
                             aria-hidden
@@ -78,7 +87,9 @@ export async function Credentials() {
           </div>
 
           <div className="lg:col-span-5">
-            <h3 className="kicker kicker-strong">{tCredentials("events")}</h3>
+            <h3 className="kicker kicker-strong">
+              {copy?.eventsHeading?.trim() || tCredentials("events")}
+            </h3>
             {events.length ? (
               <ol className="mt-4 divide-y divide-line border-y border-line">
                 {events.slice(0, 5).map((event) => {
@@ -130,7 +141,7 @@ export async function Credentials() {
               </ol>
             ) : (
               <p className="mt-4 text-sm text-muted">
-                {tCredentials("noEvents")}
+                {copy?.noEventsText?.trim() || tCredentials("noEvents")}
               </p>
             )}
           </div>

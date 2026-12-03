@@ -5,7 +5,8 @@ import { sectionLinks } from "@/components/layout/nav-items";
 import { getSiteName } from "@/data/site";
 import { Link } from "@/i18n/navigation";
 import { getSiteSettings } from "@/lib/content";
-import { localeMeta, locales, type Locale } from "@/types";
+import { localize } from "@/lib/localized";
+import { localeMeta, locales, type Locale, type SiteSettings } from "@/types";
 
 const socialLabels: Record<string, string> = {
   github: "GitHub",
@@ -15,16 +16,50 @@ const socialLabels: Record<string, string> = {
   whatsapp: "WhatsApp",
 };
 
-export async function Footer() {
+export async function Footer({
+  settings: providedSettings,
+}: {
+  settings?: SiteSettings;
+} = {}) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("footer");
   const tNav = await getTranslations("nav");
-  const name = getSiteName(locale);
+  const settings = providedSettings ?? (await getSiteSettings());
+  const copy = localize(settings.siteCopy, locale);
+  const name = copy?.siteName?.trim() || getSiteName(locale);
+  const monogram = settings.brand.monogram.trim() || "OH";
   const year = new Date().getFullYear();
-  const settings = await getSiteSettings();
-  const socials = Object.entries(settings.socialLinks).filter(
-    (entry): entry is [string, string] => Boolean(entry[1]),
-  );
+
+  const navLabels: Record<(typeof sectionLinks)[number]["key"], string> = {
+    work: copy?.navWork?.trim() || tNav("work"),
+    about: copy?.navAbout?.trim() || tNav("about"),
+    credentials: copy?.navCredentials?.trim() || tNav("credentials"),
+    contact: copy?.navContact?.trim() || tNav("contact"),
+  };
+
+  const socials = [
+    ...Object.entries(settings.socialLinks)
+      .filter((entry): entry is [string, string] => Boolean(entry[1]))
+      .map(([key, url]) => ({
+        key,
+        label: socialLabels[key] ?? key,
+        url,
+      })),
+    ...settings.brand.customSocials.map((item, idx) => ({
+      key: `custom-${idx}-${item.label}`,
+      label: item.label,
+      url: item.url,
+    })),
+  ];
+
+  const sitemapHeading = copy?.footerSitemapHeading?.trim() || t("sitemap");
+  const languagesHeading = copy?.footerLanguagesHeading?.trim() || t("languages");
+  const elsewhereHeading = copy?.footerElsewhereHeading?.trim() || t("elsewhere");
+  const tagline = copy?.footerTagline?.trim() || t("tagline");
+  const rights = copy?.footerRights?.trim() || t("rights");
+  const built = copy?.footerBuilt ?? t("built");
+  const stack = copy?.footerStack ?? t("stack");
+  const backToTop = copy?.footerBackToTop?.trim() || t("backToTop");
 
   return (
     <footer className="border-t border-line bg-surface">
@@ -33,14 +68,14 @@ export async function Footer() {
           <div className="max-w-sm">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center bg-ink font-mono text-[11px] font-semibold text-paper">
-                YA
+                {monogram}
               </span>
               <span className="font-display text-xl tracking-[-0.01em]">
                 {name}
               </span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              {t("tagline")}
+              {tagline}
             </p>
             <a
               href={`mailto:${settings.email}`}
@@ -51,8 +86,8 @@ export async function Footer() {
           </div>
 
           <div className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-3 md:max-w-2xl">
-            <nav aria-label={t("sitemap")}>
-              <h2 className="kicker">{t("sitemap")}</h2>
+            <nav aria-label={sitemapHeading}>
+              <h2 className="kicker">{sitemapHeading}</h2>
               <ul className="mt-4 space-y-2.5">
                 {sectionLinks.map((item) => (
                   <li key={item.key}>
@@ -60,7 +95,7 @@ export async function Footer() {
                       href={`/${item.href}`}
                       className="link-underline text-sm text-ink-soft hover:text-ink"
                     >
-                      {tNav(item.key)}
+                      {navLabels[item.key]}
                     </Link>
                   </li>
                 ))}
@@ -68,7 +103,7 @@ export async function Footer() {
             </nav>
 
             <div>
-              <h2 className="kicker">{t("languages")}</h2>
+              <h2 className="kicker">{languagesHeading}</h2>
               <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 sm:grid-cols-1">
                 {locales.map((item) => (
                   <li key={item}>
@@ -88,17 +123,17 @@ export async function Footer() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h2 className="kicker">{t("elsewhere")}</h2>
+              <h2 className="kicker">{elsewhereHeading}</h2>
               <ul className="mt-4 space-y-2.5">
-                {socials.map(([key, url]) => (
-                  <li key={key}>
+                {socials.map((item) => (
+                  <li key={item.key}>
                     <a
-                      href={url}
+                      href={item.url}
                       target="_blank"
                       rel="noreferrer"
                       className="group inline-flex items-center gap-1.5 text-sm text-ink-soft transition-colors hover:text-ink"
                     >
-                      {socialLabels[key] ?? key}
+                      {item.label}
                       <ArrowUpRight
                         className="h-3 w-3 opacity-50 transition-opacity group-hover:opacity-100 rtl:-scale-x-100"
                         aria-hidden
@@ -113,20 +148,24 @@ export async function Footer() {
 
         <div className="flex flex-col gap-4 border-t border-line py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-            © {year} {name}. {t("rights")}
+            © {year} {name}. {rights}
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-              {t("built")}
-            </p>
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-              {t("stack")}
-            </p>
+            {built ? (
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                {built}
+              </p>
+            ) : null}
+            {stack ? (
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                {stack}
+              </p>
+            ) : null}
             <a
               href="#top"
               className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink transition-colors hover:text-accent"
             >
-              {t("backToTop")}
+              {backToTop}
               <ArrowUp
                 className="h-3 w-3 transition-transform group-hover:-translate-y-0.5"
                 aria-hidden

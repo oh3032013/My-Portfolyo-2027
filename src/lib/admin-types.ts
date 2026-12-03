@@ -5,6 +5,7 @@ import type {
   EventRole,
   Localized,
   ProjectTranslation,
+  SiteSettings,
 } from "@/types";
 
 export type AdminProject = {
@@ -48,31 +49,7 @@ export type AdminEvent = {
   translations: Localized<{ title: string; description?: string }>;
 };
 
-export type AdminSettings = {
-  email: string;
-  cvPdfUrl?: string | null;
-  bookingUrl?: string | null;
-  socialLinks: {
-    github?: string;
-    linkedin?: string;
-    youtube?: string;
-    whatsapp?: string;
-    x?: string;
-  };
-  heroTranslations: Localized<{
-    eyebrow: string;
-    titleTop: string;
-    titleMiddle: string;
-    titleAccent: string;
-    description: string;
-  }>;
-  aboutTranslations: Localized<{
-    kicker: string;
-    title: string;
-    body: string[];
-    quote: string;
-  }>;
-};
+export type AdminSettings = SiteSettings;
 
 export type AdminMessage = {
   id: string;
@@ -94,4 +71,9 @@ export type UploadResult =
   | { ok: true; url: string }
   | { ok: false; error: string };
 
-export type AuthState = { error: string | null };
+export type AuthState = {
+  error: string | null;
+  step?: "credentials" | "verify_email" | "forgot_sent";
+  email?: string;
+  message?: string | null;
+};

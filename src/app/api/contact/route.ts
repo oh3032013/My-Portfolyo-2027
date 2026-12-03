@@ -10,7 +10,8 @@ const contactSchema = z.object({
   email: z.string().trim().email().max(200),
   projectType: z.string().trim().max(40).optional(),
   budget: z.string().trim().max(40).optional(),
-  message: z.string().trim().min(5).max(5000),
+  message: z.string().trim().min(1).max(5000),
+  locale: z.string().trim().max(10).optional(),
   turnstileToken: z.string().optional(),
 });
 
@@ -120,30 +121,44 @@ async function archiveWithSupabase(payload: {
   projectType?: string;
   budget?: string;
   message: string;
+  locale?: string;
 }) {
   const url =
     process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key =
+    serviceKey ??
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !key) return false;
 
+  const headers: Record<string, string> = {
+    apikey: key,
+    "Content-Type": "application/json",
+    Prefer: "return=minimal",
+  };
+  if (serviceKey) {
+    headers.Authorization = `Bearer ${serviceKey}`;
+  }
+
   try {
-    const response = await fetch(`${url.replace(/\/$/, "")}/rest/v1/contact_messages`, {
-      method: "POST",
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
+    const response = await fetch(
+      `${url.replace(/\/$/, "")}/rest/v1/contact_messages`,
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          name: payload.name,
+          email: payload.email,
+          project_type: payload.projectType || null,
+          budget: payload.budget || null,
+          message: payload.message,
+          locale: payload.locale || null,
+          status: "new",
+        }),
       },
-      body: JSON.stringify({
-        name: payload.name,
-        email: payload.email,
-        project_type: payload.projectType || null,
-        budget: payload.budget || null,
-        message: payload.message,
-      }),
-    });
+    );
 
     return response.ok;
   } catch {

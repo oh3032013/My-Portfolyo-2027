@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
+import { LocalLoginForm } from "@/components/admin/LocalLoginForm";
 import { LoginForm } from "@/components/admin/LoginForm";
 import { getAdminContext } from "@/lib/admin";
+import { hasConfiguredPasscode } from "@/lib/local-auth";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -16,8 +21,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const { error } = await searchParams;
   const { configured, user, isAdmin } = await getAdminContext();
 
+  if (user && isAdmin) {
+    redirect("/admin");
+  }
+
   let initialError = error;
   if (configured && user && !isAdmin) initialError = "not_admin";
+
+  const ownerEmail = process.env.ADMIN_EMAIL ?? "oh3032013@gmail.com";
 
   return (
     <main className="grid min-h-dvh place-items-center px-5 py-16">
@@ -35,23 +46,28 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             Sign in.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            One account, owner-only access. Sessions are handled by Supabase
-            Auth.
+            {configured
+              ? "Owner-only access with password check and email approval via Supabase Auth."
+              : "Preview CMS mode is active. Connect Supabase env vars later for persistent cloud storage."}
           </p>
 
           {!configured ? (
-            <p className="mt-6 border border-accent/40 bg-accent-soft px-4 py-3 text-sm text-ink">
-              Supabase is not configured. Add the project URL and anon key to{" "}
-              <code className="font-mono text-xs">.env.local</code>, then run
-              the migration and seed an admin user.
-            </p>
+            <LocalLoginForm
+              hasPasscode={hasConfiguredPasscode()}
+              defaultEmail={ownerEmail}
+            />
           ) : (
-            <LoginForm initialError={initialError} />
+            <LoginForm
+              initialError={initialError}
+              defaultEmail={ownerEmail}
+            />
           )}
         </div>
 
         <p className="mt-5 text-center font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">
-          Owner access only · RLS enforced
+          {configured
+            ? "Owner access only · RLS enforced"
+            : "Local preview mode · Signed session"}
         </p>
       </div>
     </main>

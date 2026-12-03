@@ -2,7 +2,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Youssef Ashraf — full-stack developer and digital maker";
+import { getSiteSettings } from "@/lib/content";
+
+export const alt = "Omar Hesham — full-stack developer and digital maker";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const runtime = "nodejs";
@@ -12,10 +14,23 @@ async function loadFont(file: string) {
 }
 
 export default async function OpengraphImage() {
-  const [serif, mono] = await Promise.all([
+  const [serif, mono, settings] = await Promise.all([
     loadFont("InstrumentSerif-Regular.ttf"),
     loadFont("IBMPlexMono-Regular.ttf"),
+    getSiteSettings(),
   ]);
+
+  const monogram = settings.brand.monogram.trim() || "OH";
+  const siteName = settings.siteCopy.en?.siteName?.trim() || "Omar Hesham";
+  const subtitle =
+    settings.heroTranslations.en?.titleAccent?.trim() ||
+    "builds things that actually work.";
+  const paper = settings.brand.paperLight || "#f2efe7";
+  const accent = settings.brand.accentLight || "#d84a24";
+  const focus =
+    settings.siteCopy.en?.heroFocusValue?.trim() || "Full-stack · Games · AI";
+  const location =
+    settings.siteCopy.en?.heroLocationLabel?.trim() || "Cairo, Egypt";
 
   return new ImageResponse(
     (
@@ -25,7 +40,7 @@ export default async function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "#f2efe7",
+          backgroundColor: paper,
           color: "#17150f",
           padding: "52px 64px 44px",
           fontFamily: "IBM Plex Mono",
@@ -45,7 +60,7 @@ export default async function OpengraphImage() {
             color: "#6e695b",
           }}
         >
-          <span style={{ color: "#17150f" }}>YA / Portfolio</span>
+          <span style={{ color: "#17150f" }}>{monogram} / Portfolio</span>
           <span>2026</span>
         </div>
 
@@ -67,7 +82,7 @@ export default async function OpengraphImage() {
               letterSpacing: "-0.04em",
             }}
           >
-            Youssef Ashraf
+            {siteName}
           </div>
           <div
             style={{
@@ -78,10 +93,10 @@ export default async function OpengraphImage() {
               fontFamily: "Instrument Serif",
               fontSize: 54,
               fontStyle: "italic",
-              color: "#d84a24",
+              color: accent,
             }}
           >
-            <span>builds things that actually work.</span>
+            <span>{subtitle}</span>
           </div>
         </div>
 
@@ -98,8 +113,8 @@ export default async function OpengraphImage() {
             color: "#6e695b",
           }}
         >
-          <span>Full-stack · Games · AI</span>
-          <span>Cairo, Egypt</span>
+          <span>{focus}</span>
+          <span>{location}</span>
         </div>
 
         <div
@@ -109,7 +124,7 @@ export default async function OpengraphImage() {
             right: "64px",
             width: "18px",
             height: "18px",
-            backgroundColor: "#d84a24",
+            backgroundColor: accent,
           }}
         />
       </div>

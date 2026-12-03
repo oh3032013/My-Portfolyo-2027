@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Loader2 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -79,8 +79,17 @@ function Turnstile({
   return <div ref={ref} className="mt-2" />;
 }
 
-export function ContactForm() {
+export function ContactForm({
+  submitLabel,
+  privacyNote,
+  successMessage,
+}: {
+  submitLabel?: string;
+  privacyNote?: string;
+  successMessage?: string;
+} = {}) {
   const t = useTranslations("contact.form");
+  const locale = useLocale();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [token, setToken] = useState("");
@@ -107,6 +116,7 @@ export function ContactForm() {
       projectType: String(data.get("projectType") ?? ""),
       budget: String(data.get("budget") ?? ""),
       message: String(data.get("message") ?? "").trim(),
+      locale,
       website: String(data.get("website") ?? ""),
       turnstileToken: token,
     };
@@ -161,7 +171,7 @@ export function ContactForm() {
           <Check className="h-5 w-5" aria-hidden />
         </span>
         <p className="mt-5 font-display text-2xl leading-snug">
-          {t("success")}
+          {successMessage?.trim() || t("success")}
         </p>
         <button
           type="button"
@@ -298,13 +308,13 @@ export function ContactForm() {
             </>
           ) : (
             <>
-              {t("submit")}
+              {submitLabel?.trim() || t("submit")}
               <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
             </>
           )}
         </button>
         <p className="max-w-[16rem] font-mono text-[9px] uppercase leading-relaxed tracking-[0.08em] text-muted">
-          {t("privacy")}
+          {privacyNote?.trim() || t("privacy")}
         </p>
       </div>
 

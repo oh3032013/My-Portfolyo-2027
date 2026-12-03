@@ -16,6 +16,8 @@ type MobileNavProps = {
   onClose: () => void;
   email?: string;
   bookingUrl?: string | null;
+  navLabels?: Record<(typeof sectionLinks)[number]["key"], string>;
+  ctaLabel?: string;
 };
 
 export function MobileNav({
@@ -23,6 +25,8 @@ export function MobileNav({
   onClose,
   email,
   bookingUrl,
+  navLabels,
+  ctaLabel,
 }: MobileNavProps) {
   const t = useTranslations("nav");
   const tCommon = useTranslations("common");
@@ -126,7 +130,7 @@ export function MobileNav({
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="font-display text-[clamp(2rem,9vw,3rem)] leading-none tracking-[-0.02em] transition-colors group-hover:text-accent">
-                      {t(item.key)}
+                      {navLabels?.[item.key] ?? t(item.key)}
                     </span>
                   </span>
                   <ArrowUpRight
@@ -154,7 +158,7 @@ export function MobileNav({
             onClick={onClose}
             className="btn btn-primary w-full"
           >
-            {tCommon("startConversation")}
+            {ctaLabel ?? tCommon("startConversation")}
             <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
           </a>
         </div>

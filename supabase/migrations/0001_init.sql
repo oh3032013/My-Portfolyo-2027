@@ -231,8 +231,16 @@ create policy "Admins read admin users"
   to authenticated
   using (public.is_admin());
 
--- Contact inserts go through /api/contact with the service role, so no public
--- insert policy is intentionally granted.
+drop policy if exists "Public can submit contact messages" on public.contact_messages;
+create policy "Public can submit contact messages"
+  on public.contact_messages for insert
+  to anon, authenticated
+  with check (
+    char_length(trim(name)) between 1 and 120
+    and char_length(trim(email)) between 3 and 200
+    and char_length(trim(message)) between 1 and 5000
+    and status = 'new'
+  );
 
 -- -----------------------------------------------------------------------------
 -- Storage

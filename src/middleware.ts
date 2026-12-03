@@ -11,11 +11,18 @@ export default async function middleware(request: NextRequest) {
   let response = isAdmin ? NextResponse.next({ request }) : intl(request);
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const supabaseKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseKey || !isAdmin) {
     return response;
   }
+
+  const isHttps =
+    request.headers.get("x-forwarded-proto") === "https" ||
+    request.nextUrl.protocol === "https:" ||
+    process.env.NODE_ENV === "production";
 
   const supabase = createServerClient(supabaseUrl, supabaseKey, {
     cookies: {
@@ -30,7 +37,18 @@ export default async function middleware(request: NextRequest) {
         response = NextResponse.next({ request });
 
         for (const { name, value, options } of cookiesToSet) {
-          response.cookies.set(name, value, options);
+          response.cookies.set(
+            name,
+            value,
+            isHttps
+              ? {
+                  ...options,
+                  sameSite: "none",
+                  secure: true,
+                  partitioned: true,
+                }
+              : options,
+          );
         }
       },
     },
@@ -42,14 +60,15 @@ export default async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  if (pathname === "/admin/login") {
-    if (user) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/admin";
-      url.search = "";
-      return NextResponse.redirect(url);
-    }
+  if (pathname.startsWith("/admin/auth/")) {
+    return response;
+  }
 
+  if (pathname === "/admin/login") {
+    return response;
+  }
+
+  if (request.headers.has("next-action")) {
     return response;
   }
 

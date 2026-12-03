@@ -11,14 +11,18 @@ import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { getSiteName } from "@/data/site";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import type { Locale } from "@/types";
+import type { Locale, SiteBrandSettings, SiteLocaleCopy } from "@/types";
 
 export function Header({
   email,
   bookingUrl,
+  brand,
+  copy,
 }: {
   email?: string;
   bookingUrl?: string | null;
+  brand?: SiteBrandSettings;
+  copy?: SiteLocaleCopy;
 }) {
   const t = useTranslations("nav");
   const tCommon = useTranslations("common");
@@ -29,6 +33,19 @@ export function Header({
 
   const onHome = pathname === "/";
   const onWork = pathname.startsWith("/work");
+
+  const monogram = brand?.monogram?.trim() || "OH";
+  const siteName = copy?.siteName?.trim() || getSiteName(locale);
+  const showAvailability = brand?.showAvailability ?? true;
+  const availabilityText = copy?.availability?.trim() || tCommon("available");
+  const startCta = copy?.startConversation?.trim() || tCommon("startConversation");
+
+  const navLabels: Record<(typeof sectionLinks)[number]["key"], string> = {
+    work: copy?.navWork?.trim() || t("work"),
+    about: copy?.navAbout?.trim() || t("about"),
+    credentials: copy?.navCredentials?.trim() || t("credentials"),
+    contact: copy?.navContact?.trim() || t("contact"),
+  };
 
   useEffect(() => {
     function onScroll() {
@@ -60,15 +77,17 @@ export function Header({
             className="group flex shrink-0 items-center gap-2.5"
           >
             <span className="grid h-8 w-8 place-items-center bg-ink font-mono text-[10px] font-semibold tracking-[-0.02em] text-paper transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-ink">
-              YA
+              {monogram}
             </span>
             <span className="hidden flex-col sm:flex">
               <span className="font-display text-[1.05rem] leading-none tracking-[-0.01em]">
-                {getSiteName(locale)}
+                {siteName}
               </span>
-              <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.2em] text-muted">
-                {tCommon("available")}
-              </span>
+              {showAvailability ? (
+                <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.2em] text-muted">
+                  {availabilityText}
+                </span>
+              ) : null}
             </span>
           </Link>
 
@@ -89,7 +108,7 @@ export function Header({
                     active && "text-ink",
                   )}
                 >
-                  {t(item.key)}
+                  {navLabels[item.key]}
                   <span
                     className={cn(
                       "absolute inset-x-3 -bottom-px h-px origin-left bg-accent transition-transform duration-300",
@@ -109,7 +128,7 @@ export function Header({
               href={onHome ? "#contact" : "/#contact"}
               className="btn btn-primary hidden h-9 min-h-0 px-4 md:inline-flex"
             >
-              {tCommon("startConversation")}
+              {startCta}
               <ArrowUpRight
                 className="h-3.5 w-3.5 rtl:-scale-x-100"
                 aria-hidden
@@ -134,6 +153,8 @@ export function Header({
         onClose={() => setMenuOpen(false)}
         email={email}
         bookingUrl={bookingUrl}
+        navLabels={navLabels}
+        ctaLabel={startCta}
       />
     </>
   );

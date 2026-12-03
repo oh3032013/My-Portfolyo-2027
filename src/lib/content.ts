@@ -8,6 +8,13 @@ import {
 } from "@/data/credentials";
 import { projects as mockProjects } from "@/data/projects";
 import { siteSettings as mockSiteSettings } from "@/data/site";
+import { hydrateSiteSettings } from "@/lib/default-site-content";
+import {
+  getLocalPublicSettings,
+  listLocalPublicCertifications,
+  listLocalPublicEvents,
+  listLocalPublicProjects,
+} from "@/lib/local-cms-store";
 import type {
   ArtworkPattern,
   ArtworkTheme,
@@ -27,7 +34,9 @@ function getClient() {
   if (cachedClient !== undefined) return cachedClient;
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   cachedClient =
     url && key
@@ -133,9 +142,36 @@ function mapProject(row: ProjectRow, index: number): Project {
   };
 }
 
+let warnedMissingSchema = false;
+
+function isMissingTableError(error: { code?: string; message?: string }) {
+  return (
+    error.code === "PGRST205" ||
+    error.code === "42P01" ||
+    Boolean(error.message?.includes("Could not find the table"))
+  );
+}
+
+function handleQueryError(
+  label: string,
+  error: { code?: string; message?: string },
+) {
+  if (isMissingTableError(error)) {
+    if (!warnedMissingSchema) {
+      warnedMissingSchema = true;
+      console.info(
+        "[content] Supabase schema not initialized yet — serving built-in portfolio data until supabase/migrations/0001_init.sql is run.",
+      );
+    }
+    return;
+  }
+
+  console.error(`[content] ${label} query failed:`, error.message);
+}
+
 async function fetchProjects(): Promise<Project[]> {
   const supabase = getClient();
-  if (!supabase) return mockProjects;
+  if (!supabase) return listLocalPublicProjects();
 
   const { data, error } = await supabase
     .from("projects")
@@ -145,7 +181,7 @@ async function fetchProjects(): Promise<Project[]> {
     .order("year", { ascending: false });
 
   if (error) {
-    console.error("[content] projects query failed:", error.message);
+    handleQueryError("projects", error);
     return mockProjects;
   }
 
@@ -156,7 +192,7 @@ async function fetchProjects(): Promise<Project[]> {
 
 async function fetchCertifications(): Promise<Certification[]> {
   const supabase = getClient();
-  if (!supabase) return mockCertifications;
+  if (!supabase) return listLocalPublicCertifications();
 
   const { data, error } = await supabase
     .from("certifications")
@@ -165,7 +201,7 @@ async function fetchCertifications(): Promise<Certification[]> {
     .order("issue_date", { ascending: false });
 
   if (error) {
-    console.error("[content] certifications query failed:", error.message);
+    handleQueryError("certifications", error);
     return mockCertifications;
   }
 
@@ -184,7 +220,7 @@ async function fetchCertifications(): Promise<Certification[]> {
 
 async function fetchEvents(): Promise<PortfolioEvent[]> {
   const supabase = getClient();
-  if (!supabase) return mockEvents;
+  if (!supabase) return listLocalPublicEvents();
 
   const { data, error } = await supabase
     .from("events")
@@ -192,7 +228,7 @@ async function fetchEvents(): Promise<PortfolioEvent[]> {
     .order("event_date", { ascending: false });
 
   if (error) {
-    console.error("[content] events query failed:", error.message);
+    handleQueryError("events", error);
     return mockEvents;
   }
 
@@ -210,7 +246,7 @@ async function fetchEvents(): Promise<PortfolioEvent[]> {
 
 async function fetchSiteSettings(): Promise<SiteSettings> {
   const supabase = getClient();
-  if (!supabase) return mockSiteSettings;
+  if (!supabase) return getLocalPublicSettings();
 
   const { data, error } = await supabase
     .from("site_settings")
@@ -218,31 +254,22 @@ async function fetchSiteSettings(): Promise<SiteSettings> {
     .maybeSingle();
 
   if (error) {
-    console.error("[content] settings query failed:", error.message);
-    return mockSiteSettings;
+    handleQueryError("settings", error);
+    return hydrateSiteSettings(mockSiteSettings);
   }
 
-  if (!data) return mockSiteSettings;
+  if (!data) return hydrateSiteSettings(mockSiteSettings);
 
   const row = data as SettingsRow;
 
-  return {
-    email: row.email || mockSiteSettings.email,
-    cvPdfUrl: row.cv_pdf_url ?? mockSiteSettings.cvPdfUrl,
-    bookingUrl: row.booking_url ?? mockSiteSettings.bookingUrl,
-    socialLinks: {
-      ...mockSiteSettings.socialLinks,
-      ...(row.social_links ?? {}),
-    },
-    heroTranslations: {
-      ...mockSiteSettings.heroTranslations,
-      ...(row.hero_translations ?? {}),
-    },
-    aboutTranslations: {
-      ...mockSiteSettings.aboutTranslations,
-      ...(row.about_translations ?? {}),
-    },
-  };
+  return hydrateSiteSettings({
+    email: row.email,
+    cvPdfUrl: row.cv_pdf_url,
+    bookingUrl: row.booking_url,
+    socialLinks: row.social_links,
+    heroTranslations: row.hero_translations,
+    aboutTranslations: row.about_translations,
+  });
 }
 
 export async function getProjects(): Promise<Project[]> {

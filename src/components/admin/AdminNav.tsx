@@ -9,7 +9,7 @@ const items = [
   { href: "/admin/certifications", label: "Certifications" },
   { href: "/admin/events", label: "Events" },
   { href: "/admin/messages", label: "Messages" },
-  { href: "/admin/settings", label: "Settings" },
+  { href: "/admin/settings", label: "Site Editor" },
 ];
 
 export function AdminNav() {

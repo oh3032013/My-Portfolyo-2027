@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import {
@@ -15,8 +16,14 @@ import { getSiteName, siteConfig } from "@/data/site";
 import { routing } from "@/i18n/routing";
 import { getSiteSettings } from "@/lib/content";
 import { fontVariables } from "@/lib/fonts";
+import { localize } from "@/lib/localized";
+import {
+  DEFAULT_BRAND_SETTINGS,
+  getReadableInkForHex,
+  sanitizeHexColor,
+} from "@/lib/site-defaults";
 import { themeScript } from "@/lib/theme-script";
-import { localeMeta, locales } from "@/types";
+import { localeMeta, locales, type Locale } from "@/types";
 
 export const revalidate = 600;
 
@@ -50,7 +57,11 @@ export async function generateMetadata({
   }
 
   const t = await getTranslations({ locale, namespace: "meta" });
-  const name = getSiteName(locale);
+  const settings = await getSiteSettings();
+  const copy = localize(settings.siteCopy, locale as Locale);
+  const name = copy?.siteName?.trim() || getSiteName(locale);
+  const title = copy?.metaTitle?.trim() || t("title");
+  const description = copy?.metaDescription?.trim() || t("description");
   const languages = Object.fromEntries(
     routing.locales.map((item) => [item, `/${item}`]),
   );
@@ -58,10 +69,10 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(siteConfig.url),
     title: {
-      default: t("title"),
+      default: title,
       template: `%s — ${name}`,
     },
-    description: t("description"),
+    description,
     applicationName: name,
     authors: [{ name, url: siteConfig.url }],
     creator: name,
@@ -77,8 +88,8 @@ export async function generateMetadata({
       locale,
       url: `/${locale}`,
       siteName: name,
-      title: t("title"),
-      description: t("description"),
+      title,
+      description,
       images: [
         {
           url: `/${locale}/opengraph-image`,
@@ -90,8 +101,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
+      title,
+      description,
       images: [`/${locale}/opengraph-image`],
     },
     icons: {
@@ -115,23 +126,62 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
   const t = await getTranslations({ locale, namespace: "nav" });
-  const name = getSiteName(locale);
-  const dir = localeMeta[locale].dir;
   const settings = await getSiteSettings();
+  const copy = localize(settings.siteCopy, locale);
+  const name = copy?.siteName?.trim() || getSiteName(locale);
+  const dir = localeMeta[locale].dir;
+
+  const customThemeVars: Record<string, string> = {};
+  const accentLight = sanitizeHexColor(
+    settings.brand.accentLight,
+    DEFAULT_BRAND_SETTINGS.accentLight,
+  );
+  const accentDark = sanitizeHexColor(
+    settings.brand.accentDark,
+    DEFAULT_BRAND_SETTINGS.accentDark,
+  );
+  const paperLight = sanitizeHexColor(
+    settings.brand.paperLight,
+    DEFAULT_BRAND_SETTINGS.paperLight,
+  );
+  const paperDark = sanitizeHexColor(
+    settings.brand.paperDark,
+    DEFAULT_BRAND_SETTINGS.paperDark,
+  );
+
+  if (accentLight !== DEFAULT_BRAND_SETTINGS.accentLight) {
+    customThemeVars["--cms-accent-light"] = accentLight;
+    customThemeVars["--cms-accent-ink-light"] = getReadableInkForHex(accentLight);
+  }
+  if (accentDark !== DEFAULT_BRAND_SETTINGS.accentDark) {
+    customThemeVars["--cms-accent-dark"] = accentDark;
+    customThemeVars["--cms-accent-ink-dark"] = getReadableInkForHex(accentDark);
+  }
+  if (paperLight !== DEFAULT_BRAND_SETTINGS.paperLight) {
+    customThemeVars["--cms-paper-light"] = paperLight;
+  }
+  if (paperDark !== DEFAULT_BRAND_SETTINGS.paperDark) {
+    customThemeVars["--cms-paper-dark"] = paperDark;
+  }
+
+  const sameAs = [
+    ...Object.values(settings.socialLinks).filter(Boolean),
+    ...settings.brand.customSocials.map((s) => s.url).filter(Boolean),
+  ];
 
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
     name,
     url: siteConfig.url,
-    email: siteConfig.email,
+    email: settings.email || siteConfig.email,
     jobTitle: "Full-stack developer",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Cairo",
       addressCountry: "EG",
     },
-    sameAs: Object.values(siteConfig.socials),
+    sameAs,
   };
 
   return (
@@ -140,6 +190,7 @@ export default async function LocaleLayout({
       dir={dir}
       suppressHydrationWarning
       className={fontVariables}
+      style={customThemeVars as CSSProperties}
     >
       <head>
         <script
@@ -159,9 +210,14 @@ export default async function LocaleLayout({
           {t("skip")}
         </a>
         <NextIntlClientProvider messages={messages}>
-          <Header email={settings.email} bookingUrl={settings.bookingUrl} />
+          <Header
+            email={settings.email}
+            bookingUrl={settings.bookingUrl}
+            brand={settings.brand}
+            copy={copy}
+          />
           <main id="main">{children}</main>
-          <Footer />
+          <Footer settings={settings} />
         </NextIntlClientProvider>
       </body>
     </html>
